@@ -17,11 +17,28 @@ export function initHub({ show }) {
   let tool = null, files = [], opts = {}, inUrls = [], outUrls = [], busy = false;
 
   // ---- tiles on the home screen ----
-  const grid = $('toolGrid');
-  for (const t of TOOLS) {
-    const b = el('button', 'tile', `<span class="tile-ico">${t.icon}</span><b>${escHtml(t.title)}</b><small>${escHtml(t.desc)}</small>`);
-    b.type = 'button'; b.onclick = () => openTool(t.id);
-    grid.appendChild(b);
+  // Tools are shown in groups so the list is quick to scan; a tool missing from GROUPS lands under "More".
+  const GROUPS = [
+    ['PDF', ['pdfmerge', 'pdfsplit', 'pdforganize', 'pdfcompress', 'pdf2img']],
+    ['Images', ['image', 'img2pdf']],
+    ['Documents and e-books', ['doc2pdf', 'doc2epub', 'epub2x']],
+    ['Files and data', ['data', 'zip', 'unzip']],
+  ];
+  const listed = new Set(GROUPS.flatMap((g) => g[1]));
+  const extra = TOOLS.filter((t) => !listed.has(t.id)).map((t) => t.id);
+  if (extra.length) GROUPS.push(['More', extra]);
+  const host = $('toolGrid');
+  for (const [name, ids] of GROUPS) {
+    const tools = ids.map((id) => TOOLS.find((t) => t.id === id)).filter(Boolean);
+    if (!tools.length) continue;
+    host.appendChild(el('h2', 'tgroup-title', escHtml(name)));
+    const grid = el('div', 'tgrid', '');
+    for (const t of tools) {
+      const b = el('button', 'tile', `<span class="tile-ico">${t.icon}</span><b>${escHtml(t.title)}</b><small>${escHtml(t.desc)}</small>`);
+      b.type = 'button'; b.onclick = () => openTool(t.id);
+      grid.appendChild(b);
+    }
+    host.appendChild(grid);
   }
 
   const revokeIn = () => { inUrls.forEach(URL.revokeObjectURL); inUrls = []; };

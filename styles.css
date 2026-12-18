@@ -472,3 +472,12 @@ body[data-theme=dark] mark.hl-y { background: #ffe56640; } body[data-theme=dark]
 .tl span { position: absolute; white-space: pre; color: transparent; line-height: 1; transform-origin: 0 0; font-family: serif; -webkit-user-select: text; user-select: text; }
 .tl span.shit { background: rgba(255, 200, 0, .5); border-radius: 2px; }
 .tl span::selection { background: rgba(70, 130, 255, .35); color: transparent; }
+
+/* ---- design pass ---- */
+.brand-name { display: grid; line-height: 1.1; }
+.brand-sub { font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .03em; }
+.tgroups { display: grid; gap: 6px; }
+.tgroup-title { font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 2px 4px; }
+.tgroup-title:first-child { margin-top: 2px; }
+/* phones and tablets can't drag files in, so the hint only shows with a mouse */
+@media (hover: none) and (pointer: coarse) { .drop .dd { display: none; } }

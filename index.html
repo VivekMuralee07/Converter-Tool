@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PDF to EPUB Book Converter</title>
+  <title>Converter: read books and convert files on your device</title>
   <meta name="description" content="Convert PDF files to EPUB books on your device, with a page-turning book preview.">
   <meta name="theme-color" content="#141a2b">
   <meta name="color-scheme" content="dark">
@@ -38,7 +38,7 @@
   <header class="top">
     <div class="brand">
       <img src="icons/icon-192.png" alt="" width="40" height="40">
-      <span class="brand-name">PDF<i>→</i>EPUB</span>
+      <span class="brand-name">Converter<small class="brand-sub">books · PDFs · files</small></span>
     </div>
     <button id="installBtn" class="btn pill" hidden><svg class="ico"><use href="#i-download"/></svg>Install app</button>
   </header>
@@ -100,7 +100,7 @@
         <input id="file" type="file" accept="application/pdf,.pdf" hidden>
         <span class="drop-badge"><svg class="ico big"><use href="#i-upload"/></svg></span>
         <strong>Choose a PDF</strong>
-        <small>or drag &amp; drop it here</small>
+        <small class="dd">or drag &amp; drop it here</small>
         <span class="btn primary lg fake"><svg class="ico"><use href="#i-folder"/></svg>Browse files</span>
       </label>
 
@@ -124,7 +124,7 @@
           <p class="muted">Images, PDFs, documents, spreadsheets and ZIP — all on your device.</p>
         </div>
       </div>
-      <div id="toolGrid" class="tgrid"></div>
+      <div id="toolGrid" class="tgroups"></div>
     </section>
 
     <!-- ============ Generic tool screen ============ -->
@@ -137,7 +137,7 @@
       <label id="toolDrop" class="drop slim" tabindex="0">
         <input id="toolFile" type="file" hidden>
         <span class="btn secondary lg fake"><svg class="ico"><use href="#i-folder"/></svg><span id="toolDropText">Choose files</span></span>
-        <small>or drag &amp; drop here</small>
+        <small class="dd">or drag &amp; drop here</small>
       </label>
       <ul id="toolFiles" class="tfiles"></ul>
       <div id="toolOpts" class="grid"></div>

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "PDF to EPUB Book Converter",
-  "short_name": "PDF→EPUB",
+  "name": "Converter: books and file tools",
+  "short_name": "Converter",
   "description": "Convert PDF files to EPUB books on your device, with a page-turning book preview.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
